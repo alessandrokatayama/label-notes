@@ -490,13 +490,28 @@ try{if(localStorage.getItem('ln-consent')==='yes'){window.__lnLoadPixel();}}catc
 
 <script>
 (function () {
+  // Attribute the affiliate click/sale to the ad that sent the visitor:
+  // ads arrive with utm_content=de1..de4, forwarded as the Digistore
+  // campaign key (cam=meta-labelnotes-de-test1-de1, etc.).
+  var ad = '';
+  try {
+    var m = /[?&]utm_content=(de[1-4])\b/.exec(window.location.search);
+    if (m) ad = m[1];
+  } catch (e) {}
   var ctas = document.querySelectorAll('a.cta');
   for (var i = 0; i < ctas.length; i++) {
+    if (ad) {
+      ctas[i].href = ctas[i].href.replace(
+        'cam=meta-labelnotes-de-test1',
+        'cam=meta-labelnotes-de-test1-' + ad
+      );
+    }
     ctas[i].addEventListener('click', function () {
       if (typeof fbq === 'function') {
         fbq('trackCustom', 'OutboundClick', {
           content_name: 'CleanseSana DE',
-          destination: 'cleansesana-pdp-de'
+          destination: 'cleansesana-pdp-de',
+          ad: ad || 'unknown'
         });
       }
     });
