@@ -491,11 +491,11 @@ try{if(localStorage.getItem('ln-consent')==='yes'){window.__lnLoadPixel();}}catc
 <script>
 (function () {
   // Attribute the affiliate click/sale to the ad that sent the visitor:
-  // ads arrive with utm_content=de1..de6, forwarded as the Digistore
+  // ads arrive with utm_content=de1..de7, forwarded as the Digistore
   // campaign key (cam=meta-labelnotes-de-test1-de1, etc.).
   var ad = '';
   try {
-    var m = /[?&]utm_content=(de[1-6])\b/.exec(window.location.search);
+    var m = /[?&]utm_content=(de[1-7])\b/.exec(window.location.search);
     if (m) ad = m[1];
   } catch (e) {}
   var ctas = document.querySelectorAll('a.cta');
